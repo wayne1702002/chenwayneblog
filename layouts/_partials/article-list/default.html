@@ -1,0 +1,26 @@
+{{ $image := partial "helper/image" (dict "Image" .Params.image "Resources" .Resources "Context" .) }}
+{{ $thumb := "" }}
+
+{{ if eq .Title "👋當我告別教職" }}
+    {{ $thumb = "images/當我告別教職.png" }}
+{{ else if eq .Title "八尺門的辯護人" }}
+    {{ $thumb = "images/八尺門的辯護人.jpg" }}
+{{ else if eq .Title "捐血500c.c" }}
+    {{ $thumb = "images/捐血500c.c.jpg" }}
+
+{{ end }}
+
+{{ if $thumb }}
+<article style="display:flex; flex-direction:row; align-items:center; gap:16px; text-align:left;">
+    <a href="{{ .RelPermalink }}" style="flex:0 0 72px; display:block;">
+        <img src="{{ $thumb | relURL }}" alt="{{ .Title }}" style="display:block; width:72px; height:96px; object-fit:contain; border-radius:4px;">
+    </a>
+    <div style="flex:1; min-width:0;">
+        {{ partial "article/components/header" (dict "Page" . "IsList" true) }}
+    </div>
+</article>
+{{ else }}
+<article class="{{ if $image }}has-image{{ end }}">
+    {{ partial "article/components/header" (dict "Page" . "IsList" true) }}
+</article>
+{{ end }}
