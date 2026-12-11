@@ -2,7 +2,7 @@
 baseurl = "https://chenwayneblog.com/"
 locale = "zh-tw"
 title = "陳偉的部落格"
-googleAnalytics = "G-8ZBPCCF5XV"
+# GA only for production: see config/production/config.toml
 
 # Theme i18n support
 # See all available values at https://github.com/CaiJimmy/hugo-theme-stack/tree/master/i18n
